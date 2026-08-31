@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.appwatchdog</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/path/to/launcher_macos.sh</string>
+    </array>
+
+    <!-- 配置通过环境变量传入，按机修改这里即可 -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>APP_BIN</key>
+        <string>/path/to/watchdog.js</string>
+        <key>APP_PORT</key>
+        <string>3080</string>
+        <key>APP_NODE</key>
+        <string>node</string>
+        <!-- 务必包含 node 所在目录，否则 launchd 找不到 node -->
+        <key>PATH</key>
+        <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/appwatchdog.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/appwatchdog.err</string>
+</dict>
+</plist>
